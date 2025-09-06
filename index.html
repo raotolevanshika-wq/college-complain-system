@@ -1,0 +1,387 @@
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Complaint System</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #004d99;
+            color: #fff;
+            padding: 1rem 0;
+            border-bottom: 3px solid #ffcc00;
+        }
+
+        header .logo {
+            float: left;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        header .logo a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        header nav {
+            float: right;
+        }
+
+        header nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin-left: 20px;
+        }
+
+        header nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: #0066cc url('https://via.placeholder.com/1500x500.png?text=College+Campus') no-repeat center center/cover;
+            height: 400px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero .btn {
+            background: #ffcc00;
+            color: #333;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .hero .btn:hover {
+            background: #e6b800;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 40px 0;
+            background: #fff;
+            border-top: 5px solid #ffcc00;
+        }
+
+        .form-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #004d99;
+        }
+
+        .complaint-form {
+            max-width: 700px;
+            margin: auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* To include padding and border in the element's total width and height */
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .complaint-form .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #0066cc;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .complaint-form .submit-btn:hover {
+            background: #004d99;
+        }
+
+        /* Other Sections (About, FAQs, Contact) */
+        .section {
+            padding: 40px 0;
+        }
+
+        .section:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #004d99;
+        }
+
+        .section .content {
+            text-align: center;
+        }
+
+        .section .faq-item {
+            border-bottom: 1px solid #ccc;
+            padding: 15px 0;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .section .faq-question {
+            font-weight: bold;
+            color: #004d99;
+        }
+
+        .section .faq-answer {
+            display: none;
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .section .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 20px;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo"><a href="#home">College Complaint System</a></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#form">Register Complaint</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Your Voice Matters.</h1>
+            <p>A simple and transparent way to register your complaints and get them resolved.</p>
+            <a href="#form" class="btn">Register Your Complaint Now</a>
+        </div>
+    </section>
+
+    <section class="form-section" id="form">
+        <div class="container">
+            <h2>Register Your Complaint</h2>
+            <div class="complaint-form">
+                <form action="#" method="post" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="studentName">Student Name*</label>
+                        <input type="text" id="studentName" name="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentId">Student ID*</label>
+                        <input type="text" id="studentId" name="studentId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address*</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Complaint Category*</label>
+                        <select id="category" name="category" required>
+                            <option value="">--Select a Category--</option>
+                            <option value="academic">Academic</option>
+                            <option value="infrastructure">Infrastructure</option>
+                            <option value="administration">Administration</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject*</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description*</label>
+                        <textarea id="description" name="description" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="attachments">Attachments (Photos/Documents)</label>
+                        <input type="file" id="attachments" name="attachments">
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Complaint</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <div class="content">
+                <p>The College Complaint System is a platform dedicated to fostering a better environment for all students. Our mission is to provide a transparent and efficient channel for students to voice their concerns and for the college administration to address them in a timely and effective manner.</p>
+                <p>We are committed to ensuring every student's complaint is heard and handled with the utmost confidentiality and professionalism.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">How do I register a complaint?</div>
+                    <div class="faq-answer">Simply fill out the form on the "Register Complaint" section of this website with all the required details.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What happens after I submit a complaint?</div>
+                    <div class="faq-answer">After submission, your complaint will be reviewed by the relevant department. You will receive a unique complaint ID to track its status.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How long does it take to resolve a complaint?</div>
+                    <div class="faq-answer">Resolution time varies depending on the nature of the complaint. We aim to resolve all complaints as quickly as possible. You can check the status using your complaint ID.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Is my information confidential?</div>
+                    <div class="faq-answer">Yes, all personal information and complaint details are kept confidential and are only accessible to authorized personnel.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="content">
+                <p><strong>Address:</strong> [Your College Address Here]</p>
+                <p><strong>Email:</strong> support@yourcollege.edu</p>
+                <p><strong>Phone:</strong> +91 [Your Phone Number Here]</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 College Complaint System. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // FAQ accordion functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // Form submission handler (for demonstration purposes only)
+        function handleFormSubmit(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            // In a real application, you would send this data to a server using fetch() or an AJAX call.
+            const form = event.target;
+            const formData = new FormData(form);
+            const complaintData = {};
+
+            for (let [key, value] of formData.entries()) {
+                complaintData[key] = value;
+            }
+
+            console.log("Complaint Data:", complaintData);
+
+            alert("Complaint submitted successfully! (This is a demo. No data has been saved.)");
+
+            // Clear the form after submission
+            form.reset();
+        }
+    </script>
+</body>
+</html>
